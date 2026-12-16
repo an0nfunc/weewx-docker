@@ -1,4 +1,4 @@
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS wheels
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS wheels
 
 # CT3 is built here because PyPI has no musl wheels for it, and Alpine's
 # py3-cheetah 3.3.3 predates the fix that stops its C extension printing
@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
     && /build/bin/pip wheel --no-cache-dir --no-deps --no-build-isolation --require-hashes \
         -r /tmp/requirements.txt -w /wheels
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # Alpine packages the remaining modules weewx imports, so this stage needs no
 # compiler. apk upgrade pulls in fixes for packages the base image already ships.
